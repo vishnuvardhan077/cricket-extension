@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cricket Stadium - New Tab Portal</title>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body class="turf-green">
+  <!-- Full Screen Background Wallpaper Container -->
+  <div id="newtab-bg" class="newtab-bg"></div>
+  <div class="stadium-overlay"></div>
+
+  <!-- Giant Screen Flash Overlay for Match events -->
+  <div id="stadium-flash-overlay" class="stadium-flash-overlay hidden">
+    <div class="flash-content">
+      <div id="flash-title" class="flash-title">SIX!</div>
+      <div id="flash-subtitle" class="flash-subtitle">THE CROWD GOES WILD!</div>
+    </div>
+  </div>
+
+  <!-- Apps & Shortcuts Menu Panel Overlay -->
+  <div id="shortcuts-overlay" class="shortcuts-overlay hidden">
+    <div class="shortcuts-menu glass-panel">
+      <div class="shortcuts-menu-header">
+        <h3>🚀 Quick Shortcuts</h3>
+        <button id="close-shortcuts-btn" class="close-btn-text">✕</button>
+      </div>
+      <div class="shortcuts-grid">
+        <div class="shortcut-section">
+          <h4>Cricket Hubs</h4>
+          <a href="https://www.espncricinfo.com/" target="_blank" class="shortcut-link">🏏 ESPNcricinfo</a>
+          <a href="https://www.cricbuzz.com/" target="_blank" class="shortcut-link">🏏 Cricbuzz</a>
+          <a href="https://www.icc-cricket.com/" target="_blank" class="shortcut-link">🏆 ICC Official</a>
+        </div>
+        <div class="shortcut-section">
+          <h4>Chrome Tools</h4>
+          <a href="#" data-chrome-url="chrome://extensions/" class="shortcut-link chrome-link">🧩 Extensions</a>
+          <a href="#" data-chrome-url="chrome://history/" class="shortcut-link chrome-link">📜 History</a>
+          <a href="#" data-chrome-url="chrome://bookmarks/" class="shortcut-link chrome-link">🔖 Bookmarks</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-wrapper">
+    <!-- Stadium Floodlights Fixture Row -->
+    <div class="stadium-lights-fixture">
+      <div class="light-tower">
+        <span class="light-bulb bulb-glow"></span>
+        <span class="light-bulb bulb-glow"></span>
+        <span class="light-bulb bulb-glow"></span>
+        <span class="light-bulb bulb-glow"></span>
+      </div>
+      <div class="scoreboard-bridge-label">STADIUM START PORTAL</div>
+      <div class="light-tower">
+        <span class="light-bulb bulb-glow"></span>
+        <span class="light-bulb bulb-glow"></span>
+        <span class="light-bulb bulb-glow"></span>
+        <span class="light-bulb bulb-glow"></span>
+      </div>
+    </div>
+
+    <!-- Header Navigation & Utilities -->
+    <header class="dashboard-header">
+      <!-- Digital Clock & Date Widget -->
+      <div class="clock-area">
+        <div id="dashboard-clock" class="digital-clock led-orange">13:35</div>
+        <div id="dashboard-date" class="digital-date">Friday, July 3</div>
+      </div>
+
+      <!-- Centered Web Search Bar -->
+      <div class="search-area">
+        <form action="https://www.google.com/search" method="get" class="search-form">
+          <input type="text" name="q" placeholder="🔍 Search Google or type URL..." autocomplete="off" class="search-input">
+        </form>
+      </div>
+
+      <!-- Action Utilities -->
+      <div class="header-actions">
+        <button id="swap-bg-btn" class="icon-btn" title="Cycle Dhoni Wallpaper">🖼️</button>
+        <button id="audio-toggle-btn" class="icon-btn" title="Synthesized Sounds Toggle">🔊</button>
+        <button id="shortcuts-btn" class="icon-btn" title="Quick Shortcuts">🚀</button>
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme Preset">🎨</button>
+        <button id="options-btn" class="icon-btn" title="Preferences Settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Animated Moving Milestone Marquee -->
+    <div class="marquee-marquee-wrap">
+      <div class="marquee-title-badge">M.S. DHONI LEGACY TICKER</div>
+      <div class="marquee-track">
+        <div class="marquee-content" id="milestones-ticker">
+          🏆 2007 T20 World Cup Champion | 🏆 2011 ODI World Cup Champion | 🏆 2013 Champions Trophy Captain | 🏆 5x IPL Titles | 🏏 10,773 ODI Runs | ⚡ 195 stumpings | 🚁 Trademark Helicopter Shot | 🏏 350 ODI matches
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Grid Dashboard layout -->
+    <main class="dashboard-grid">
+
+      <!-- Left Column: The Dhoni Museum & Hall of Fame -->
+      <section class="grid-column left-column">
+        <div class="glass-panel main-profile-card">
+          <div class="profile-header">
+            <span class="jersey-no">#7</span>
+            <div class="profile-title">
+              <h2>M.S. Dhoni</h2>
+              <span class="title-caption">Legendary Captain & Wicketkeeper</span>
+            </div>
+          </div>
+          <p id="dhoni-quote" class="dhoni-quote-box">"Process is more important than the result."</p>
+        </div>
+
+        <!-- Career Records Tab Board -->
+        <div class="glass-panel stats-card">
+          <div class="stats-header">
+            <h3>📊 Dhoni Record Book</h3>
+            <div class="stats-tabs">
+              <button class="stats-tab-btn active" data-stats="odi">ODI</button>
+              <button class="stats-tab-btn" data-stats="t20">T20I</button>
+              <button class="stats-tab-btn" data-stats="test">Test</button>
+              <button class="stats-tab-btn" data-stats="ipl">IPL</button>
+            </div>
+          </div>
+
+          <div class="stats-content-area">
+            <div class="stats-grid-metric" id="stats-metrics-container">
+              <!-- Dynamic records go here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Dhoni Trophies Showcase -->
+        <div class="glass-panel trophies-card">
+          <h3>🏆 Championship Captaincy Titles</h3>
+          <div class="trophy-showcase-grid">
+            <div class="trophy-badge" title="ICC T20 World Cup 2007">
+              <span class="trophy-icon">🏆</span>
+              <span class="trophy-name">T20 WC '07</span>
+            </div>
+            <div class="trophy-badge" title="ICC ODI World Cup 2011">
+              <span class="trophy-icon">🏆</span>
+              <span class="trophy-name">ODI WC '11</span>
+            </div>
+            <div class="trophy-badge" title="ICC Champions Trophy 2013">
+              <span class="trophy-icon">🏆</span>
+              <span class="trophy-name">CT '13</span>
+            </div>
+            <div class="trophy-badge" title="5x IPL Champions (Chennai Super Kings)">
+              <span class="trophy-icon">⭐</span>
+              <span class="trophy-name">5x IPL CSK</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Center Column: Multi-League Scoreboard Center -->
+      <section class="grid-column center-column">
+        <!-- League Selector tabs -->
+        <div class="league-tabs-container glass-panel">
+          <div class="panel-label-mini">LEAGUE SCORE CENTER</div>
+          <div class="league-tabs">
+            <button class="league-tab-btn active" data-league="ipl">IPL</button>
+            <button class="league-tab-btn" data-league="bbl">BBL</button>
+            <button class="league-tab-btn" data-league="cpl">CPL</button>
+            <button class="league-tab-btn" data-league="psl">PSL</button>
+            <button class="league-tab-btn" data-league="icc">ICC</button>
+          </div>
+        </div>
+
+        <!-- Scoreboard Screen Card -->
+        <div class="scorecard-card glass-panel stadium-scoreboard-screen">
+          <div class="match-status-badge animated-pulse" id="stadium-live-label">IPL LIVE FROM CHIDAMBARAM</div>
+          <div class="teams-container">
+            <div class="team-row" id="team-batting-row">
+              <span class="team-flag" id="batting-flag">🇮🇳</span>
+              <span class="team-name" id="batting-team-name">CSK</span>
+              <span class="team-score led-score" id="match-score">184/3</span>
+            </div>
+            <div class="team-row opponent" id="team-bowling-row">
+              <span class="team-flag" id="bowling-flag">🇦🇺</span>
+              <span class="team-name" id="bowling-team-name">MI</span>
+              <span class="team-score led-score inactive-led" id="bowling-team-score">Yet to Bat</span>
+            </div>
+          </div>
+          
+          <div class="match-info-meta">
+            <span class="overs-count">Overs: <strong id="match-overs" class="led-orange">18.2</strong> / 20</span>
+            <span class="runrate-info">CRR: <strong id="current-runrate" class="led-orange">10.04</strong></span>
+          </div>
+
+          <!-- Dynamic batter & bowler stats -->
+          <div class="active-players-grid">
+            <div class="player-stat-col">
+              <span class="stat-title">Striker Batter</span>
+              <div class="player-value" id="batsman-1-name">MS Dhoni*</div>
+              <div class="player-sub" id="batsman-1-stats">36 (14) [2x4, 4x6]</div>
+            </div>
+            <div class="player-stat-col">
+              <span class="stat-title">Bowler</span>
+              <div class="player-value" id="bowler-name">Jasprit Bumrah</div>
+              <div class="player-sub" id="bowler-stats">3.2 - 0 - 35 - 1</div>
+            </div>
+          </div>
+
+          <!-- Over Tracker balls list -->
+          <div class="recent-overs-wrapper">
+            <span class="recent-label">This Over:</span>
+            <div class="recent-balls-list" id="recent-balls">
+              <span class="ball-run dot">0</span>
+              <span class="ball-run regular">1</span>
+              <span class="ball-run boundary-four">4</span>
+              <span class="ball-run regular">2</span>
+              <span class="ball-run boundary-six">6</span>
+              <span class="ball-run wicket">W</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulation Speed Settings & Play controls -->
+        <div class="simulation-controls-row">
+          <button id="sim-toggle-btn" class="action-btn btn-primary">Pause Stadium Board</button>
+          <div class="speed-toggle">
+            <label>Auto-Update Speed:</label>
+            <button class="speed-btn active" data-speed="3000">1x</button>
+            <button class="speed-btn" data-speed="1000">3x</button>
+          </div>
+        </div>
+
+        <!-- Stadium Crowd Cheer Noise Controller -->
+        <div class="stadium-atmosphere-bar glass-panel">
+          <div class="atmosphere-meta">
+            <span class="atmosphere-label">📣 STADIUM ROAR:</span>
+            <span class="decibel-value" id="db-value">82 dB</span>
+          </div>
+          <div class="db-meter-track">
+            <div class="db-meter-fill" id="db-fill" style="width: 65%;"></div>
+          </div>
+          <button id="cheer-btn" class="cheer-btn-action">👏 Cheer Dhoni!</button>
+        </div>
+
+        <!-- Interactive Fan Poll -->
+        <div class="fan-poll-card glass-panel">
+          <h4>🏟️ Stadium Fan Poll</h4>
+          <p id="poll-question">Will Dhoni hit a helicopter shot in the next over?</p>
+          <div class="poll-options-stack">
+            <button class="poll-opt-btn" data-opt="A">Yes! Absolutely 🚁</button>
+            <button class="poll-opt-btn" data-opt="B">No, classic ground hits</button>
+            <button class="poll-opt-btn" data-opt="C">MI bowlers will defend</button>
+          </div>
+          <div class="poll-results-stack hidden" id="poll-results">
+            <div class="poll-res-row">
+              <span>Yes 🚁:</span>
+              <div class="res-bar-track"><div class="res-bar-fill" id="res-fill-a" style="width: 75%;"></div></div>
+              <span class="res-val" id="res-val-a">75%</span>
+            </div>
+            <div class="poll-res-row">
+              <span>Ground hits:</span>
+              <div class="res-bar-track"><div class="res-bar-fill" id="res-fill-b" style="width: 15%;"></div></div>
+              <span class="res-val" id="res-val-b">15%</span>
+            </div>
+            <div class="poll-res-row">
+              <span>Defend:</span>
+              <div class="res-bar-track"><div class="res-bar-fill" id="res-fill-c" style="width: 10%;"></div></div>
+              <span class="res-val" id="res-val-c">10%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Commentary panel -->
+        <div class="commentary-panel glass-panel">
+          <div class="panel-header">
+            <h3>Stadium Comm Box Feed</h3>
+          </div>
+          <div class="commentary-list" id="commentary-list">
+            <!-- Dynamic comments -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Interactive Suite (Game & Stats Utilities) -->
+      <section class="grid-column right-column">
+        <!-- Batting reflex game -->
+        <div class="glass-panel game-card">
+          <div class="game-meta-row">
+            <div class="score-badge">Runs: <span id="game-runs">0</span></div>
+            <div class="wickets-badge">Wickets: <span id="game-wickets">0</span>/3</div>
+            <div class="high-score-badge">High: <span id="game-high-score">0</span></div>
+          </div>
+
+          <div class="game-screen-wrapper">
+            <div id="game-viewport" class="game-viewport">
+              <div id="pitch-turf" class="pitch-turf"></div>
+              <div class="stadium-rope left-rope"></div>
+              <div class="stadium-rope right-rope"></div>
+              <div id="game-bowler" class="game-character bowler">🏏</div>
+              <div id="game-ball" class="game-ball hidden"></div>
+              <div id="game-batter" class="game-character batter idle">🏏</div>
+              <div id="timing-bar-container" class="timing-bar-container hidden">
+                <div class="timing-zone-perfect"></div>
+                <div class="timing-zone-good"></div>
+                <div id="timing-indicator" class="timing-indicator"></div>
+              </div>
+              <div id="game-message" class="game-banner hidden">TAP TO PLAY!</div>
+            </div>
+          </div>
+
+          <div class="game-controls-row">
+            <button id="game-start-btn" class="action-btn btn-primary full-width">Bowl Next ball</button>
+            <div class="bat-actions-grid hidden" id="game-action-buttons">
+              <button id="hit-left-btn" class="game-action-btn">◀ Offside</button>
+              <button id="hit-center-btn" class="game-action-btn primary-action">▲ Drive</button>
+              <button id="hit-right-btn" class="game-action-btn">▶ Legside</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Trivia Quiz -->
+        <div class="quiz-container-panel glass-panel">
+          <div class="quiz-title-row">
+            <h4>🧠 Daily Cricket Trivia</h4>
+            <span class="quiz-score-tracker">Score: <span id="quiz-score">0</span></span>
+          </div>
+          <p id="quiz-question">Which year did MS Dhoni debut in international ODI matches?</p>
+          <div class="quiz-options" id="quiz-options-list">
+            <button class="quiz-opt" data-correct="false">2003</button>
+            <button class="quiz-opt" data-correct="true">2004</button>
+            <button class="quiz-opt" data-correct="false">2005</button>
+            <button class="quiz-opt" data-correct="false">2006</button>
+          </div>
+          <p id="quiz-feedback" class="quiz-feedback-text hidden"></p>
+        </div>
+
+        <!-- Utilities (DLS / Glossary tabs) -->
+        <div class="glass-panel tools-card">
+          <div class="subtab-header">
+            <button class="subtab-btn active" data-subtab="nrr-calc">NRR</button>
+            <button class="subtab-btn" data-subtab="dls-calc">DLS</button>
+            <button class="subtab-btn" data-subtab="glossary-info">Glossary</button>
+            <button class="subtab-btn" data-subtab="standings">Points</button>
+          </div>
+
+          <!-- NRR Calculator -->
+          <div id="subtab-nrr-calc" class="subtab-panel active">
+            <div class="calc-form-grid">
+              <div class="form-group"><input type="number" id="nrr-runs-scored" placeholder="Runs For" class="custom-input"></div>
+              <div class="form-group"><input type="number" id="nrr-overs-faced" placeholder="Overs Faced" class="custom-input"></div>
+              <div class="form-group"><input type="number" id="nrr-runs-conceded" placeholder="Runs Against" class="custom-input"></div>
+              <div class="form-group"><input type="number" id="nrr-overs-bowled" placeholder="Overs Bowled" class="custom-input"></div>
+            </div>
+            <button id="calculate-nrr-btn" class="action-btn btn-primary full-width small-btn">Calculate NRR</button>
+            <div id="nrr-result-box" class="result-display-panel hidden"><span class="nrr-value-badge" id="nrr-result-value">+0.000</span></div>
+          </div>
+
+          <!-- DLS Calculator -->
+          <div id="subtab-dls-calc" class="subtab-panel">
+            <div class="calc-form-grid">
+              <input type="number" id="dls-team1-score" placeholder="Team 1 Score" class="custom-input">
+              <input type="number" id="dls-original-overs" placeholder="Original Overs" class="custom-input" value="20">
+              <input type="number" id="dls-reduced-overs" placeholder="Reduced Overs" class="custom-input">
+              <input type="number" id="dls-wickets-lost" placeholder="Wickets Lost" class="custom-input" value="0">
+            </div>
+            <button id="calculate-dls-btn" class="action-btn btn-primary full-width small-btn">Calculate Target</button>
+            <div id="dls-result-box" class="result-display-panel hidden"><span class="nrr-value-badge" id="dls-result-value">---</span></div>
+          </div>
+
+          <!-- Glossary Definitions -->
+          <div id="subtab-glossary-info" class="subtab-panel">
+            <div class="glossary-scroll-list">
+              <div class="glossary-item"><strong>Helicopter Shot</strong><p>MS Dhoni's trademark shot played by swinging the bat upwards with wrists rotation to hit full deliveries for six.</p></div>
+              <div class="glossary-item"><strong>Yorker</strong><p>A ball aiming directly at the stumps' base.</p></div>
+              <div class="glossary-item"><strong>Mankad</strong><p>Run out at non-striker end before release.</p></div>
+            </div>
+          </div>
+
+          <!-- Standings Table -->
+          <div id="subtab-standings" class="subtab-panel">
+            <div class="table-container-glass">
+              <table class="standings-table">
+                <thead>
+                  <tr><th>Team</th><th>W</th><th>L</th><th>Pts</th><th>PCT</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>🇮🇳 India</td><td>8</td><td>3</td><td>98</td><td>68%</td></tr>
+                  <tr><td>🇦🇺 Australia</td><td>7</td><td>3</td><td>84</td><td>62%</td></tr>
+                  <tr><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</td><td>6</td><td>6</td><td>72</td><td>46%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span>Cricket Master Hub - MSD Stadium Edition © 2026</span>
+      <span id="header-fav-team-badge">Fav Team: India</span>
+    </footer>
+  </div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>

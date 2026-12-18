@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Cricket Master Hub - MSD Stadium Edition",
+  "version": "2.0",
+  "description": "Chrome New Tab overridden dashboard themed around MS Dhoni and legendary matches. Features league scores, quizzes, and reflex game.",
+  "permissions": [
+    "storage",
+    "notifications",
+    "alarms"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "action": {
+    "default_popup": "newtab.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
